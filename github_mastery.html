@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHub Mastery Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0b0e14;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --accent: #7c4dff;
+            --accent-glow: rgba(124, 77, 255, 0.3);
+            --text-main: #e0e0e0;
+            --text-dim: #a0a0a0;
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            background: radial-gradient(circle at 50% 50%, #1a1b26 0%, #0b0e14 100%);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #fff 0%, #7c4dff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: var(--text-dim);
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4), 0 0 20px var(--accent-glow);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at center, var(--accent-glow) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.4s;
+            pointer-events: none;
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .phase-tag {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 100px;
+            background: rgba(124, 77, 255, 0.2);
+            color: var(--accent);
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .feature-list {
+            list-style: none;
+        }
+
+        .feature-list li {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            color: var(--text-dim);
+            font-size: 0.95rem;
+        }
+
+        .feature-list li::before {
+            content: '→';
+            margin-right: 10px;
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        .btn-learn {
+            margin-top: 25px;
+            display: inline-block;
+            padding: 12px 24px;
+            background: var(--accent);
+            color: white;
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: 0.3s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-learn:hover {
+            filter: brightness(1.2);
+            box-shadow: 0 0 15px var(--accent);
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            width: 100%;
+            height: 6px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--accent);
+            border-radius: 10px;
+            width: 0%;
+            transition: width 1s ease-in-out;
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .floating-blobs {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .blob {
+            position: absolute;
+            background: var(--accent);
+            filter: blur(100px);
+            border-radius: 50%;
+            opacity: 0.15;
+            animation: move 20s infinite alternate;
+        }
+
+        @keyframes move {
+            from { transform: translate(0, 0); }
+            to { transform: translate(100px, 100px); }
+        }
+
+        .terminal-box {
+            background: #000;
+            border-radius: 12px;
+            padding: 15px;
+            margin-top: 20px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.85rem;
+            color: #50fa7b;
+            border: 1px solid #333;
+        }
+
+        .terminal-box .cmd { color: #f8f8f2; }
+    </style>
+</head>
+<body>
+    <div class="floating-blobs">
+        <div class="blob" style="width: 400px; height: 400px; top: -100px; left: -100px;"></div>
+        <div class="blob" style="width: 300px; height: 300px; bottom: -50px; right: -50px; background: #00bcd4;"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <div class="phase-tag">Interactive Training</div>
+            <h1>GitHub Mastery Portal</h1>
+            <p class="subtitle">Your Journey to becoming a Version Control Architect</p>
+        </header>
+
+        <div class="dashboard-grid">
+            <!-- Phase 1 -->
+            <div class="card">
+                <div class="phase-tag">Phase 1</div>
+                <h3>Foundations</h3>
+                <ul class="feature-list">
+                    <li>Repo Initialization</li>
+                    <li>The Staging Area</li>
+                    <li>Commit Strategies</li>
+                    <li>Branching Basics</li>
+                </ul>
+                <div class="terminal-box">
+                    <span class="cmd">git init</span><br>
+                    <span class="cmd">git add .</span><br>
+                    <span class="cmd">git commit -m "Init"</span>
+                </div>
+                <button class="btn-learn" onclick="updateProgress(1, 25)">Start Module</button>
+                <div class="progress-container"><div id="progress1" class="progress-fill"></div></div>
+            </div>
+
+            <!-- Phase 2 -->
+            <div class="card">
+                <div class="phase-tag">Phase 2</div>
+                <h3>Collaboration</h3>
+                <ul class="feature-list">
+                    <li>Pull Requests</li>
+                    <li>Code Reviews</li>
+                    <li>Merge Conflicts</li>
+                    <li>Fetch vs Pull</li>
+                </ul>
+                <div class="terminal-box">
+                    <span class="cmd">git checkout -b feature</span><br>
+                    <span class="cmd">git push origin feature</span>
+                </div>
+                <button class="btn-learn" onclick="updateProgress(2, 50)">Start Module</button>
+                <div class="progress-container"><div id="progress2" class="progress-fill"></div></div>
+            </div>
+
+            <!-- Phase 3 -->
+            <div class="card">
+                <div class="phase-tag">Phase 3</div>
+                <h3>Automation</h3>
+                <ul class="feature-list">
+                    <li>GitHub Actions</li>
+                    <li>CI/CD Pipelines</li>
+                    <li>GitHub Pages</li>
+                    <li>Project Boards</li>
+                </ul>
+                <div class="terminal-box">
+                    <span class="cmd">.github/workflows/main.yml</span>
+                </div>
+                <button class="btn-learn" onclick="updateProgress(3, 75)">Start Module</button>
+                <div class="progress-container"><div id="progress3" class="progress-fill"></div></div>
+            </div>
+
+            <!-- Phase 4 -->
+            <div class="card">
+                <div class="phase-tag">Phase 4</div>
+                <h3>Architect</h3>
+                <ul class="feature-list">
+                    <li>Interactive Rebase</li>
+                    <li>Cherry-Picking</li>
+                    <li>Git Submodules</li>
+                    <li>Custom Git Hooks</li>
+                </ul>
+                <div class="terminal-box">
+                    <span class="cmd">git rebase -i HEAD~3</span>
+                </div>
+                <button class="btn-learn" onclick="updateProgress(4, 100)">Start Module</button>
+                <div class="progress-container"><div id="progress4" class="progress-fill"></div></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function updateProgress(id, val) {
+            const bar = document.getElementById('progress' + id);
+            bar.style.width = '100%';
+            
+            // Simulation of learning
+            setTimeout(() => {
+                alert('Module ' + id + ' initiated. Ready to master GitHub?');
+            }, 500);
+        }
+    </script>
+</body>
+</html>
