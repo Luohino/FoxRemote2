@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHub Universe - The Automation Forge</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;900&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gh-blue: #2f81f7;
+            --gh-green: #238636;
+            --gh-purple: #8957e5;
+            --gh-bg: #0d1117;
+            --gh-card: #161b22;
+            --gh-border: #30363d;
+            --gh-text: #e0e0e0;
+            --gh-text-dim: #8b949e;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: var(--gh-bg);
+            color: var(--gh-text);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .header {
+            width: 100%;
+            max-width: 800px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .progress-bar-bg {
+            flex-grow: 1;
+            height: 16px;
+            background: #21262d;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: var(--gh-purple);
+            width: 5%;
+            transition: width 0.5s cubic-bezier(0.65, 0, 0.35, 1);
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(137, 87, 229, 0.4);
+        }
+
+        .content {
+            flex-grow: 1;
+            width: 100%;
+            max-width: 700px;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            text-align: center;
+        }
+
+        h1 { font-size: 2.2rem; font-weight: 900; color: #fff; margin-bottom: 5px; }
+        #level-indicator { color: var(--gh-purple); font-weight: 900; margin-bottom: 20px; }
+
+        .challenge-box {
+            background: var(--gh-card);
+            border: 2px solid var(--gh-border);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+
+        .instruction { font-size: 1.1rem; margin-bottom: 20px; color: var(--gh-text-dim); }
+
+        .code-input-area {
+            background: #000;
+            border-radius: 15px;
+            padding: 20px;
+            font-family: 'Courier New', Courier, monospace;
+            border: 1px solid var(--gh-border);
+        }
+
+        input {
+            background: transparent;
+            border: none;
+            border-bottom: 2px solid var(--gh-purple);
+            color: #58cc02;
+            font-family: inherit;
+            font-size: 1.1rem;
+            outline: none;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .footer {
+            width: 100%;
+            border-top: 1px solid var(--gh-border);
+            padding: 30px;
+            display: flex;
+            justify-content: center;
+            background: var(--gh-card);
+            position: relative;
+        }
+
+        .check-btn {
+            width: 100%;
+            max-width: 400px;
+            padding: 15px;
+            background: var(--gh-purple);
+            border: none;
+            border-bottom: 4px solid var(--gh-purple-border);
+            border-radius: 15px;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+
+        .feedback {
+            position: absolute;
+            bottom: -250px;
+            left: 0;
+            width: 100%;
+            padding: 40px;
+            transition: 0.4s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+        }
+
+        .feedback.show { bottom: 0; }
+        .feedback.success { background: #1a1b2e; color: var(--gh-purple); border-top: 2px solid var(--gh-purple); }
+        .feedback.error { background: #2e1a1a; color: #ff4b4b; border-top: 2px solid #ff4b4b; }
+
+        .feedback-content {
+            width: 100%;
+            max-width: 600px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .continue-btn {
+            padding: 12px 30px;
+            background: var(--gh-purple);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-weight: 900;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="progress-bar-bg"><div id="progress" class="progress-bar-fill"></div></div>
+        <div id="hearts" style="font-size: 1.5rem; color: #ff4b4b;">❤️❤️❤️</div>
+    </div>
+
+    <div class="content">
+        <h1 id="question-title">Loading Universe...</h1>
+        <div id="level-indicator">Module 1: Automation Forge</div>
+        <div class="challenge-box">
+            <p id="instruction" class="instruction">Loading...</p>
+            <div class="code-input-area">
+                <div id="code-prefix" style="color: #8b949e;"></div>
+                <input type="text" id="answer-input" autofocus autocomplete="off">
+                <div id="code-suffix" style="color: #8b949e;"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <button id="check-btn" class="check-btn">Check Architecture</button>
+        <div id="feedback" class="feedback">
+            <div class="feedback-content">
+                <div class="feedback-text">
+                    <h2 id="feedback-title">Perfect!</h2>
+                    <p id="feedback-msg">Next step ready.</p>
+                </div>
+                <button id="continue-btn" class="continue-btn">Next Step</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const levels = {
+            1: {
+                name: "The Automation Forge",
+                steps: [
+                    { title: "The Workflow File", instruction: "Where do we store Action YAML files? (.github/_____/main.yml)", prefix: ".github/", suffix: "/main.yml", answer: "workflows", success: "Correct! The brain of the repo." },
+                    { title: "The Trigger", instruction: "Tell the robot to run when you 'push' code.", prefix: "on:", suffix: "", answer: "[push]", success: "Perfect. The trigger is set." },
+                    { title: "Job Definition", instruction: "Name the section where we define the work.", prefix: "", suffix: ":", answer: "jobs", success: "Exactly. Manual labor defined." }
+                ]
+            },
+            2: {
+                name: "The Hosting Hub",
+                steps: [
+                    { title: "Pages Branch", instruction: "Which branch is usually used for hosting static sites?", prefix: "", suffix: "", answer: "gh-pages", success: "Yes! The industry standard for hosting." },
+                    { title: "Auto-Deploy", instruction: "What command in a workflow 'deploys' code to a site?", prefix: "", suffix: "", answer: "deploy", success: "Live! Your site is now global." }
+                ]
+            },
+            3: {
+                name: "The Vault",
+                steps: [
+                    { title: "Secrets", instruction: "Where do you store API keys securely? (GitHub _____)", prefix: "Settings > ", suffix: "", answer: "secrets", success: "Safe and sound. Never leak your keys!" },
+                    { title: "The Variable", instruction: "How do you call a secret in YAML? (${{ _____.MY_KEY }})", prefix: "${{ ", suffix: ".MY_KEY }}", answer: "secrets", success: "The Vault is unlocked." }
+                ]
+            },
+            4: {
+                name: "The Architect",
+                steps: [
+                    { title: "Closing Issues", instruction: "Auto-close Issue #1 in a commit message.", prefix: "git commit -m \"", suffix: "\"", answer: "Fixes #1", success: "Masterful link!" },
+                    { title: "The Marketplace", instruction: "What keyword is used to 'borrow' a pre-made action?", prefix: "", suffix: ":", answer: "uses", success: "You are now building on the shoulders of giants." }
+                ]
+            }
+        };
+
+        let currentLevel = 1;
+        let currentStep = 0;
+        let hearts = 3;
+
+        const input = document.getElementById('answer-input');
+        const checkBtn = document.getElementById('check-btn');
+        const feedback = document.getElementById('feedback');
+        const continueBtn = document.getElementById('continue-btn');
+        const progress = document.getElementById('progress');
+
+        function load() {
+            const lvl = levels[currentLevel];
+            const step = lvl.steps[currentStep];
+            document.getElementById('question-title').innerText = step.title;
+            document.getElementById('instruction').innerText = step.instruction;
+            document.getElementById('code-prefix').innerText = step.prefix || "";
+            document.getElementById('code-suffix').innerText = step.suffix || "";
+            document.getElementById('level-indicator').innerText = `Module ${currentLevel}: ${lvl.name}`;
+            input.value = '';
+            feedback.classList.remove('show');
+            progress.style.width = ((currentStep / lvl.steps.length) * 100) + '%';
+        }
+
+        checkBtn.addEventListener('click', () => {
+            if (feedback.classList.contains('show')) return;
+            const lvl = levels[currentLevel];
+            const step = lvl.steps[currentStep];
+            if (input.value.trim().toLowerCase() === step.answer.toLowerCase()) {
+                feedback.className = "feedback show success";
+                document.getElementById('feedback-title').innerText = "Perfect Architecture!";
+                document.getElementById('feedback-msg').innerText = step.success;
+            } else {
+                hearts--;
+                document.getElementById('hearts').innerText = "❤️".repeat(hearts) + "🖤".repeat(3-hearts);
+                if (hearts <= 0) {
+                    alert("System Failure! Restarting Level...");
+                    location.reload();
+                } else {
+                    feedback.className = "feedback show error";
+                    document.getElementById('feedback-title').innerText = "Syntax Error";
+                    document.getElementById('feedback-msg').innerText = "Try checking the documentation.";
+                }
+            }
+        });
+
+        continueBtn.addEventListener('click', () => {
+            if (feedback.classList.contains('error')) {
+                feedback.classList.remove('show');
+                input.focus();
+                return;
+            }
+            const lvl = levels[currentLevel];
+            if (currentStep < lvl.steps.length - 1) {
+                currentStep++;
+                load();
+            } else if (currentLevel < 4) {
+                alert(`LEVEL ${currentLevel} COMPLETE! UNLOCKING NEXT HUB...`);
+                currentLevel++;
+                currentStep = 0;
+                load();
+            } else {
+                alert("🌌 UNIVERSE CONQUERED! You are a Full-Stack GitHub Master.");
+                location.reload();
+            }
+        });
+
+        input.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                if (feedback.classList.contains('show')) continueBtn.click();
+                else checkBtn.click();
+            }
+        });
+
+        load();
+    </script>
+</body>
+</html>

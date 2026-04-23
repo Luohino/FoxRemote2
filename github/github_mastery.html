@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitLingo - Full Mastery Course</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;900&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --duo-green: #58cc02;
+            --duo-green-border: #46a302;
+            --duo-blue: #1cb0f6;
+            --duo-blue-border: #1899d6;
+            --duo-gray: #202b38;
+            --duo-text: #e0e0e0;
+            --duo-text-dim: #a0a0a0;
+            --duo-error: #ff4b4b;
+            --duo-error-border: #d33131;
+            --duo-bg: #131a22;
+            --duo-card: #1c2733;
+            --duo-border: #313e4e;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: var(--duo-bg);
+            color: var(--duo-text);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .header {
+            width: 100%;
+            max-width: 800px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .progress-bar-bg {
+            flex-grow: 1;
+            height: 16px;
+            background: var(--duo-gray);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: var(--duo-green);
+            width: 5%;
+            transition: width 0.5s cubic-bezier(0.65, 0, 0.35, 1);
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(88, 204, 2, 0.4);
+        }
+
+        .content {
+            flex-grow: 1;
+            width: 100%;
+            max-width: 600px;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 900;
+            margin-bottom: 30px;
+            color: #fff;
+        }
+
+        #level-indicator {
+            color: var(--duo-blue);
+            font-weight: 900;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+        }
+
+        /* Sidebar Guide */
+        .sidebar-guide {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 350px;
+            height: 100%;
+            background: var(--gh-card);
+            border-left: 2px solid var(--duo-blue);
+            padding: 40px 30px;
+            z-index: 100;
+            transition: 0.4s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+            box-shadow: -10px 0 30px rgba(0,0,0,0.5);
+            text-align: left;
+        }
+
+        .sidebar-guide.open { right: 0; }
+
+        .tips-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            padding: 10px 20px;
+            background: rgba(28, 176, 246, 0.1);
+            border: 2px solid var(--duo-blue);
+            border-radius: 12px;
+            color: var(--duo-blue);
+            font-weight: 900;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tips-btn:hover { background: var(--duo-blue); color: #fff; }
+
+        .challenge-box {
+            background: var(--duo-card);
+            border: 2px solid var(--duo-border);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            width: 100%;
+            max-width: 600px;
+        }
+
+        .instruction {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            color: var(--duo-text-dim);
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.2rem;
+            background: #0d1117;
+            border: 2px solid var(--duo-border);
+            border-radius: 15px;
+            color: #58cc02;
+            outline: none;
+            font-family: 'Courier New', monospace;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: var(--duo-blue);
+            box-shadow: 0 0 15px rgba(28, 176, 246, 0.2);
+        }
+
+        .footer {
+            width: 100%;
+            border-top: 2px solid var(--duo-border);
+            padding: 30px;
+            display: flex;
+            justify-content: center;
+            background: #1c2733;
+            position: relative;
+        }
+
+        .check-btn {
+            width: 100%;
+            max-width: 400px;
+            padding: 15px;
+            background: var(--duo-green);
+            border: none;
+            border-bottom: 4px solid var(--duo-green-border);
+            border-radius: 15px;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+
+        .feedback {
+            position: absolute;
+            bottom: -200px;
+            left: 0;
+            width: 100%;
+            padding: 30px;
+            transition: 0.4s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .feedback.show { bottom: 0; }
+        .feedback.success { background: #d7ffb8; color: #58a700; }
+        .feedback.error { background: #ffdfe0; color: #ea2b2b; }
+
+        .feedback-content {
+            width: 100%;
+            max-width: 600px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .continue-btn {
+            padding: 12px 30px;
+            background: var(--duo-green);
+            border: none;
+            border-bottom: 4px solid var(--duo-green-border);
+            border-radius: 15px;
+            color: white;
+            font-weight: 900;
+            cursor: pointer;
+        }
+
+        .error .continue-btn { background: var(--duo-error); border-bottom-color: var(--duo-error-border); }
+
+        .hearts { font-size: 1.5rem; color: #ff4b4b; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="progress-bar-bg"><div id="progress" class="progress-bar-fill"></div></div>
+        <div id="hearts" class="hearts">❤️❤️❤️</div>
+        <button id="tips-btn" class="tips-btn"><span>💡</span> TIPS</button>
+    </div>
+
+    <!-- Sidebar Guide -->
+    <div id="sidebar-guide" class="sidebar-guide">
+        <button id="close-tips" style="background: none; border: none; color: #fff; font-size: 1.5rem; cursor: pointer; position: absolute; top: 15px; right: 15px;">✕</button>
+        <h2 style="color: var(--duo-blue); margin-bottom: 20px; font-family: 'Outfit', sans-serif;">Master's Guide</h2>
+        <h4 id="guide-title" style="margin-bottom: 10px; color: #fff;">Lesson Title</h4>
+        <p id="guide-text" style="line-height: 1.6; color: var(--duo-text-dim);">Theory will appear here when you need it.</p>
+        <div style="margin-top: 30px; padding: 15px; background: rgba(88, 204, 2, 0.1); border-radius: 10px; border: 1px solid var(--duo-green);">
+            <p style="font-size: 0.8rem; color: var(--duo-green); font-weight: 900;">PRO TIP:</p>
+            <p id="pro-tip" style="font-size: 0.9rem; color: #fff; margin-top: 5px;">Use the arrows to navigate history.</p>
+        </div>
+    </div>
+
+    <div class="content">
+        <div id="level-indicator">LEVEL 1</div>
+        <h1 id="question-title">Loading...</h1>
+        
+        <!-- Challenge Box -->
+        <div id="challenge-box" class="challenge-box">
+            <p id="instruction" class="instruction">Type the command to proceed.</p>
+            <input type="text" id="answer-input" placeholder="Type command..." autofocus autocomplete="off">
+        </div>
+    </div>
+
+    <div class="footer">
+        <button id="check-btn" class="check-btn">Check Architecture</button>
+        <div id="feedback" class="feedback">
+            <div class="feedback-content">
+                <div class="feedback-text">
+                    <h2 id="feedback-title">Correct!</h2>
+                    <p id="feedback-msg">Message here.</p>
+                </div>
+                <button id="continue-btn" class="continue-btn">Next Step</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const levels = {
+            1: {
+                name: "Foundations",
+                steps: [
+                    { title: "The Beginning", theory: "Git is a time machine! To start it, you use 'git init'. This creates a hidden folder (.git) that tracks everything in this project.", q: "Initialize a new Git repo.", a: "git init", h: "Think 'init'...", s: "Repo created!" },
+                    { title: "Checking In", theory: "Before saving, you should check what's going on. 'git status' shows you which files are new (untracked) or changed.", q: "Check which files are untracked.", a: "git status", h: "Check the status...", s: "Status checked." },
+                    { title: "Staging", theory: "Git doesn't save everything automatically. You 'add' files to the staging area first. Using a dot '.' adds everything in the current folder.", q: "Stage all changes.", a: "git add .", h: "Add everything...", s: "Files staged." },
+                    { title: "The Save", theory: "A commit is a permanent snapshot. You MUST add a message using the -m flag so you can describe your work.", q: "Commit with message 'init'.", a: 'git commit -m "init"', h: "Commit with -m...", s: "Commit saved!" }
+                ]
+            },
+            2: {
+                name: "Collaboration & Flow",
+                steps: [
+                    { title: "New Timeline", theory: "Branches let you work on new features safely. Use 'checkout -b [name]' to create a new branch and jump into it.", q: "Create branch 'dev'.", a: "git checkout -b dev", h: "Checkout -b...", s: "Branch created!" },
+                    { title: "The Switch", theory: "To move between existing branches, use 'checkout [name]'. It's like jumping between parallel universes.", q: "Switch back to 'main'.", a: "git checkout main", h: "Checkout main...", s: "Back to main!" },
+                    { title: "Merging", theory: "Merging combines the code from one branch into another. Usually, you merge your feature branch into 'main'.", q: "Merge 'dev' into 'main'.", a: "git merge dev", h: "Merge branch name...", s: "Timelines merged!" }
+                ]
+            },
+            3: {
+                name: "The Team Player",
+                steps: [
+                    { title: "Fetching", theory: "To see if your teammates pushed new code without downloading it yet, use 'fetch'. It's like peeking through a window.", q: "Fetch cloud updates.", a: "git fetch", h: "Just 'fetch'...", s: "Peeked at cloud!" },
+                    { title: "Pulling", theory: "'git pull' downloads the latest code and merges it into your folder instantly. It's how you stay synced.", q: "Download and merge updates.", a: "git pull", h: "Just 'pull'...", s: "Synced!" }
+                ]
+            },
+            4: {
+                name: "The Power User",
+                steps: [
+                    { title: "Actions Path", theory: "GitHub Actions (Robots) live in a very specific hidden folder: .github/workflows.", q: "Where do Actions live?", a: ".github/workflows", h: "Dot github slash...", s: "Robots found!" },
+                    { title: "Hosting", theory: "GitHub Pages needs a branch to host your site. Usually, we use 'gh-pages'.", q: "Create the hosting branch.", a: "git checkout -b gh-pages", h: "Checkout -b gh-pages...", s: "Ready to host!" }
+                ]
+            },
+            5: {
+                name: "The Architect",
+                steps: [
+                    { title: "The Stash", theory: "Need to switch branches but your code is a mess? 'Stash' it to hide it in a secret pocket.", q: "Hide current work.", a: "git stash", h: "Just 'stash'...", s: "Hidden!" },
+                    { title: "The Pop", theory: "When you're ready to work on that messy code again, 'pop' it out of the stash.", q: "Recover stashed work.", a: "git stash pop", h: "Stash pop...", s: "Recovered!" }
+                ]
+            },
+            6: {
+                name: "The Shadow Realm",
+                steps: [
+                    { title: "Reflog", theory: "The Reflog is the ultimate log. It records every single move you make, even if you delete a branch!", q: "View hidden history.", a: "git reflog", h: "Just 'reflog'...", s: "Nothing is hidden!" },
+                    { title: "Amend", theory: "Made a typo in your last commit? 'Amend' it to fix the past without anyone knowing.", q: "Fix last commit.", a: "git commit --amend", h: "Commit --amend...", s: "History fixed!" }
+                ]
+            },
+            7: {
+                name: "The Local Specialist",
+                steps: [
+                    { title: "The .gitignore", theory: "The .gitignore file is a list of things Git should ignore. It's used for secret keys, temp files, or huge folders.", q: "Create the ignore file.", a: ".gitignore", h: "Starts with a dot...", s: "Filter active!" },
+                    { title: "Wildcards (*)", theory: "The asterisk '*' is a wildcard that means 'anything'. '*.log' will ignore every single file ending in .log.", q: "Ignore all .log files.", a: "*.log", h: "Use *...", s: "Logs blocked!" },
+                    { title: "Folders (/)", theory: "Adding a slash '/' to the end of a name tells Git: 'This is a folder, ignore everything inside it'.", q: "Ignore 'node_modules' folder.", a: "node_modules/", h: "Add a slash...", s: "Folder blocked!" },
+                    { title: "Exceptions (!)", theory: "If you want to save a specific file from being ignored, use the exclamation mark '!'. It overrides the ignore rule.", q: "Don't ignore 'save_me.log'.", a: "!save_me.log", h: "Use '!'...", s: "File saved!" }
+                ]
+            }
+        };
+
+        let currentLevel = 1;
+        let currentStep = 0;
+        let hearts = 3;
+
+        const input = document.getElementById('answer-input');
+        const checkBtn = document.getElementById('check-btn');
+        const tipsBtn = document.getElementById('tips-btn');
+        const sidebar = document.getElementById('sidebar-guide');
+        const closeTips = document.getElementById('close-tips');
+        const feedback = document.getElementById('feedback');
+        const continueBtn = document.getElementById('continue-btn');
+        const progress = document.getElementById('progress');
+        const heartsDisplay = document.getElementById('hearts');
+
+        function load() {
+            const lvl = levels[currentLevel];
+            if (!lvl) { finishGame(); return; }
+            const step = lvl.steps[currentStep];
+            
+            document.getElementById('level-indicator').innerText = `LEVEL ${currentLevel}: ${lvl.name}`;
+            document.getElementById('question-title').innerText = step.title;
+            document.getElementById('instruction').innerText = step.q;
+            
+            // Update Sidebar Content
+            document.getElementById('guide-title').innerText = step.title;
+            document.getElementById('guide-text').innerText = step.theory;
+            document.getElementById('pro-tip').innerText = `Use '${step.a}' to complete this challenge.`;
+            
+            input.value = '';
+            feedback.classList.remove('show');
+            progress.style.width = ((currentStep / lvl.steps.length) * 100) + '%';
+            input.focus();
+        }
+
+        tipsBtn.addEventListener('click', () => sidebar.classList.toggle('open'));
+        closeTips.addEventListener('click', () => sidebar.classList.remove('open'));
+
+        checkBtn.addEventListener('click', () => {
+            if (feedback.classList.contains('show')) return;
+            const lvl = levels[currentLevel];
+            const step = lvl.steps[currentStep];
+            if (input.value.trim().toLowerCase() === step.a.toLowerCase()) {
+                feedback.className = "feedback show success";
+                document.getElementById('feedback-title').innerText = "Mastery Confirmed!";
+                document.getElementById('feedback-msg').innerText = step.s;
+                sidebar.classList.remove('open');
+            } else {
+                hearts--;
+                heartsDisplay.innerText = "❤️".repeat(hearts) + "🖤".repeat(3-hearts);
+                if (hearts <= 0) {
+                    alert("System Failure! Restarting Level...");
+                    location.reload();
+                } else {
+                    feedback.className = "feedback show error";
+                    document.getElementById('feedback-title').innerText = "Syntax Error";
+                    document.getElementById('feedback-msg').innerText = `Hint: ${step.h}`;
+                }
+            }
+        });
+
+        continueBtn.addEventListener('click', () => {
+            if (feedback.classList.contains('error')) {
+                feedback.classList.remove('show');
+                input.focus();
+                return;
+            }
+            
+            const lvl = levels[currentLevel];
+            if (currentStep < lvl.steps.length - 1) {
+                currentStep++;
+                load();
+            } else {
+                const levelKeys = Object.keys(levels).map(Number).sort((a,b) => a-b);
+                const currentIndex = levelKeys.indexOf(currentLevel);
+                if (currentIndex < levelKeys.length - 1) {
+                    currentLevel = levelKeys[currentIndex + 1];
+                    currentStep = 0;
+                    alert(`LEVEL COMPLETE! UNLOCKING LEVEL ${currentLevel}...`);
+                    load();
+                } else {
+                    finishGame();
+                }
+            }
+        });
+
+        function finishGame() {
+            document.body.innerHTML = `
+                <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; background: #131a22; color: #fff; text-align: center; font-family: 'Outfit', sans-serif;">
+                    <div style="font-size: 8rem; margin-bottom: 20px;">👑</div>
+                    <h1 style="font-size: 4rem; background: linear-gradient(to right, #58cc02, #1cb0f6); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">GITHUB MASTER</h1>
+                    <p style="font-size: 1.5rem; color: #a0a0a0; max-width: 600px; margin-top: 20px;">You have conquered every level and mastered the theory of the Cloud Architect.</p>
+                    <button onclick="location.reload()" style="margin-top: 40px; padding: 15px 30px; background: #58cc02; border: none; border-radius: 15px; color: #fff; font-weight: 900; cursor: pointer;">RESTART THE JOURNEY</button>
+                </div>
+            `;
+        }
+
+        input.addEventListener('keypress', (e) => { 
+            if (e.key === 'Enter') {
+                if (feedback.classList.contains('show')) {
+                    continueBtn.click();
+                } else {
+                    checkBtn.click();
+                }
+            }
+        });
+        load();
+    </script>
+</body>
+</html>
